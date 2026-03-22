@@ -420,6 +420,7 @@ body {
   padding: 14px 60px 14px 20px;
   border-bottom: 1px solid var(--border);
   transition: opacity .3s;
+  flex-shrink: 0;
 }
 
 .player-title {
@@ -619,14 +620,32 @@ body {
 }
 
 /* Hide title bar + close btn in fullscreen — fade back on mouse move */
-.player-modal.is-fullscreen .player-title-bar,
+.player-modal.is-fullscreen .player-title-bar {
+  /* Lift out of flex flow so video fills 100% height */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  border-bottom: none;
+  background: linear-gradient(rgba(0, 0, 0, 0.75), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .player-modal.is-fullscreen .player-close {
   opacity: 0;
   pointer-events: none;
 }
 
+.player-modal.is-fullscreen .controls {
+  /* Also hide controls by default in fullscreen; show on mousemove */
+  opacity: 0;
+}
+
 .player-modal.is-fullscreen.show-chrome .player-title-bar,
-.player-modal.is-fullscreen.show-chrome .player-close {
+.player-modal.is-fullscreen.show-chrome .player-close,
+.player-modal.is-fullscreen.show-chrome .controls {
   opacity: 1;
   pointer-events: all;
 }

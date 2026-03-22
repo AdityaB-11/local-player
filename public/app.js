@@ -247,7 +247,7 @@ btnSpeed.addEventListener("click", () => {
 btnFullscreen.addEventListener("click", toggleFullscreen);
 
 function toggleFullscreen() {
-    const el = videoWrap;
+    const el = playerModal;
     if (!document.fullscreenElement) {
         (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
     } else {
@@ -276,9 +276,9 @@ function showChrome() {
     }, 2500);
 }
 
-// Auto-hide controls + chrome on mouse movement
-videoWrap.addEventListener("mousemove", showChrome);
-videoWrap.addEventListener("touchstart", () => {
+// Auto-hide controls + chrome on mouse/touch movement over modal
+playerModal.addEventListener("mousemove", showChrome);
+playerModal.addEventListener("touchstart", () => {
     showChrome();
     controlsTimer = setTimeout(() => {
         controls.classList.remove("always-show");
